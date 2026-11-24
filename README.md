@@ -2,6 +2,8 @@
 
 A full-stack platform for renting outdoor gear. Customers find and book gear, owners list gear and handle requests, and admins manage users and categories.
 
+To put it online, see [Deploy to Vercel](docs/DEPLOYMENT.md).
+
 ## Project requirements
 
 | Requirement | Where to find it |
@@ -93,6 +95,7 @@ Run it against the demo server or seeded data, because it logs in with the demo 
 ## Folders
 
 ```text
+api/                Vercel entry point for the API
 client/             React frontend
   src/components/   reusable components
   src/context/      context providers
