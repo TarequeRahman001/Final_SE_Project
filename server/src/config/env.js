@@ -22,5 +22,7 @@ export const env = {
   accessSecret: process.env.JWT_ACCESS_SECRET,
   refreshSecret: process.env.JWT_REFRESH_SECRET,
   accessExpires: process.env.JWT_ACCESS_EXPIRES || "15m",
+  // "lax" when the website and API share a domain; "none" only when they do not.
+  cookieSameSite: process.env.COOKIE_SAMESITE === "none" ? "none" : "lax",
   refreshDays: Number(process.env.JWT_REFRESH_DAYS) || 7,
 };

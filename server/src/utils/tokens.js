@@ -38,8 +38,8 @@ export async function issueRefreshToken(user) {
 
 const cookieOptions = () => ({
   httpOnly: true,
-  secure: env.isProduction,
-  sameSite: env.isProduction ? "none" : "lax",
+  secure: env.isProduction || env.cookieSameSite === "none",
+  sameSite: env.cookieSameSite,
   path: COOKIE_PATH,
 });
 
