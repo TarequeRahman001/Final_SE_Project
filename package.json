@@ -1,9 +1,13 @@
 {
-  "name": "gearup-frontend",
+  "name": "gearup",
   "private": true,
   "version": "1.0.0",
-  "type": "module",
-  "scripts": { "dev": "vite", "build": "vite build", "preview": "vite preview" },
-  "dependencies": { "@vitejs/plugin-react": "latest", "vite": "latest", "react": "latest", "react-dom": "latest", "lucide-react": "^0.468.0", "tailwindcss": "^4.0.0", "@tailwindcss/vite": "^4.0.0", "daisyui": "^5.0.0" },
-  "devDependencies": {}
+  "scripts": {
+    "install:all": "npm install --prefix server && npm install --prefix client",
+    "server": "npm run dev --prefix server",
+    "client": "npm run dev --prefix client",
+    "demo": "npm run demo --prefix server",
+    "seed": "npm run seed --prefix server",
+    "build": "npm run build --prefix client"
+  }
 }
