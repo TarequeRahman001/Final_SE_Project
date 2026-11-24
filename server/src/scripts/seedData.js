@@ -40,13 +40,13 @@ const comments = [
 ];
 
 /** Replaces all data with the sample set. */
-export async function seedDatabase() {
+export async function seedDatabase(password = DEMO_PASSWORD) {
   await Promise.all(
     [Booking, Category, Favorite, Gear, RefreshToken, Review, Subscriber, User].map((model) => model.deleteMany({})),
   );
 
   const [, owner, owner2, customer, customer2] = await User.create(
-    people.map((person) => ({ ...person, password: DEMO_PASSWORD })),
+    people.map((person) => ({ ...person, password })),
     { ordered: true },
   );
   const categories = await Category.create(
