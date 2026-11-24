@@ -2,6 +2,10 @@
   "name": "gearup",
   "private": true,
   "version": "1.0.0",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
   "scripts": {
     "install:all": "npm install --prefix server && npm install --prefix client",
     "server": "npm run dev --prefix server",
