@@ -20,7 +20,7 @@ A full-stack platform for renting outdoor gear. Customers find and book gear, ow
 
 ## Run it
 
-Needs Node.js 20.19 or newer.
+Needs Node.js 20 or newer.
 
 ```sh
 npm run install:all
