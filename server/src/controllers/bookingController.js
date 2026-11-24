@@ -1,6 +1,7 @@
 import Booking, { BLOCKING_STATUSES } from "../models/Booking.js";
 import Gear from "../models/Gear.js";
 import ApiError from "../utils/ApiError.js";
+import { runInQueue } from "../utils/queue.js";
 import { countDays, DAY_MS, peakUsage, toDay } from "../utils/dates.js";
 
 const MAX_DAYS = 30;
@@ -25,6 +26,22 @@ const overlapping = (gear, start, end, except) =>
     ...(except && { _id: { $ne: except } }),
   }).select("startDate endDate");
 
+async function reserve(gear, data) {
+  const unavailable = new ApiError(409, "This gear is already booked for some of those dates.");
+  const { startDate: start, endDate: end } = data;
+  const isFull = async (except) =>
+    peakUsage(await overlapping(gear._id, start, end, except), start, end) >= gear.quantity;
+  if (await isFull()) throw unavailable;
+
+  const booking = await Booking.create(data);
+  // Checked again after saving, in case another server process booked the last unit meanwhile.
+  if (await isFull(booking._id)) {
+    await booking.deleteOne();
+    throw unavailable;
+  }
+  return booking;
+}
+
 export async function createBooking(req, res) {
   const start = toDay(req.body.startDate);
   const end = toDay(req.body.endDate);
@@ -38,27 +55,20 @@ export async function createBooking(req, res) {
   if (!gear) throw new ApiError(404, "Gear not found.");
   if (gear.owner.equals(req.user._id)) throw new ApiError(400, "You cannot book your own gear.");
 
-  const unavailable = new ApiError(409, "This gear is already booked for some of those dates.");
-  const isFull = async (except) =>
-    peakUsage(await overlapping(gear._id, start, end, except), start, end) >= gear.quantity;
-  if (await isFull()) throw unavailable;
-
-  const booking = await Booking.create({
-    gear: gear._id,
-    renter: req.user._id,
-    owner: gear.owner,
-    startDate: start,
-    endDate: end,
-    days,
-    pricePerDay: gear.pricePerDay,
-    totalPrice: gear.pricePerDay * days,
-    note: req.body.note,
-  });
-  // Checked again after saving: two people booking the last unit at once can never both keep it.
-  if (await isFull(booking._id)) {
-    await booking.deleteOne();
-    throw unavailable;
-  }
+  // Requests for the same gear are handled in order, so the last unit cannot be booked twice.
+  const booking = await runInQueue(gear.id, () =>
+    reserve(gear, {
+      gear: gear._id,
+      renter: req.user._id,
+      owner: gear.owner,
+      startDate: start,
+      endDate: end,
+      days,
+      pricePerDay: gear.pricePerDay,
+      totalPrice: gear.pricePerDay * days,
+      note: req.body.note,
+    }),
+  );
 
   await booking.populate(details);
   res.status(201).json({ success: true, message: "Booking requested.", data: { booking } });
