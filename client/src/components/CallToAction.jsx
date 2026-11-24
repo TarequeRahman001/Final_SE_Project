@@ -1,3 +1,4 @@
+import { Link } from "react-router";
 import { ArrowUpRight, Mountain } from "lucide-react";
 export default function CallToAction() {
   return (
@@ -18,12 +19,12 @@ export default function CallToAction() {
         <p className="mb-5 mt-3 text-xs text-[#b2b9ad]">
           Find the gear. Pick your dates. The rest is up to you.
         </p>
-        <a
+        <Link
           className="btn border-0 bg-[#d6f05a] text-[#17211a] hover:bg-[#c8e542]"
-          href="#browse"
+          to="/gear"
         >
           Let’s find your gear <ArrowUpRight size={16} />
-        </a>
+        </Link>
       </div>
       <span className="absolute left-[16%] top-8 text-5xl text-[#d6f05a]/50">
         ✳

@@ -1,3 +1,4 @@
+import { Link } from "react-router";
 import { ArrowDown, ArrowUpRight, Compass } from "lucide-react";
 
 export default function HeroSection() {
@@ -21,18 +22,18 @@ export default function HeroSection() {
           equipment from people who know their stuff.
         </p>
         <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-4">
-          <a
+          <Link
             className="btn border-0 bg-[#d6f05a] text-[#17211a] hover:bg-[#c8e542]"
-            href="#browse"
+            to="/gear"
           >
             Explore the gear <ArrowUpRight size={17} />
-          </a>
-          <a
+          </Link>
+          <Link
             className="inline-flex items-center gap-2 border-b border-[#b7bcb2] pb-1.5 text-xs font-bold"
-            href="#how-it-works"
+            to="/#how-it-works"
           >
             How it works <ArrowDown size={15} />
-          </a>
+          </Link>
         </div>
       </div>
       <div className="relative isolate min-h-70 overflow-hidden rounded-tl-md rounded-tr-[72px] rounded-br-md rounded-bl-md bg-[#b4c4a5] sm:min-h-95 md:aspect-1.25/1 md:min-h-0">

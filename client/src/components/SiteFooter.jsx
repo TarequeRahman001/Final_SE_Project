@@ -1,9 +1,21 @@
+import { Link } from "react-router";
 import { ArrowRight, ArrowUpRight, Mountain } from "lucide-react";
 import Brand from "./Brand.jsx";
+import { useToast } from "../hooks/useToast.js";
+import { api } from "../lib/api.js";
 export default function SiteFooter() {
-  const handleSubscribe = (event) => {
+  const showToast = useToast();
+  const handleSubscribe = async (event) => {
     event.preventDefault();
-    event.currentTarget.reset();
+    const form = event.currentTarget;
+    try {
+      const email = new FormData(form).get("email");
+      const { message } = await api("/subscribers", { method: "POST", body: { email } });
+      form.reset();
+      showToast(message);
+    } catch (error) {
+      showToast(error.message, "error");
+    }
   };
   return (
     <footer
@@ -18,65 +30,65 @@ export default function SiteFooter() {
             <br />A little more out there.
           </p>
           <span className="flex gap-2">
-            <a
+            <Link
               className="grid size-7 place-items-center rounded-full border border-[#424b42] text-[9px] text-[#dce1d7]"
-              href="#contact"
+              to="/#contact"
               aria-label="Instagram"
             >
               ig
-            </a>
-            <a
+            </Link>
+            <Link
               className="grid size-7 place-items-center rounded-full border border-[#424b42] text-[9px] text-[#dce1d7]"
-              href="#contact"
+              to="/#contact"
               aria-label="TikTok"
             >
               tk
-            </a>
-            <a
+            </Link>
+            <Link
               className="grid size-7 place-items-center rounded-full border border-[#424b42] text-[9px] text-[#dce1d7]"
-              href="#contact"
+              to="/#contact"
               aria-label="Facebook"
             >
               fb
-            </a>
+            </Link>
           </span>
         </div>
         <div className="flex flex-col items-start gap-3">
           <h4 className="mb-1 text-[9px] font-bold tracking-[0.13em] text-[#d6f05a]">
             THE GOOD STUFF
           </h4>
-          <a className="text-[10px] text-[#c3c9bf]" href="#browse">
+          <Link className="text-[10px] text-[#c3c9bf]" to="/gear">
             Browse all gear
-          </a>
-          <a className="text-[10px] text-[#c3c9bf]" href="#how-it-works">
+          </Link>
+          <Link className="text-[10px] text-[#c3c9bf]" to="/#how-it-works">
             How it works
-          </a>
-          <a className="text-[10px] text-[#c3c9bf]" href="#about">
+          </Link>
+          <Link className="text-[10px] text-[#c3c9bf]" to="/#about">
             Our story
-          </a>
-          <a
+          </Link>
+          <Link
             className="inline-flex items-center gap-1 text-[10px] text-[#c3c9bf]"
-            href="#contact"
+            to="/register?role=owner"
           >
             Become an owner <ArrowUpRight size={13} />
-          </a>
+          </Link>
         </div>
         <div className="flex flex-col items-start gap-3">
           <h4 className="mb-1 text-[9px] font-bold tracking-[0.13em] text-[#d6f05a]">
             HERE TO HELP
           </h4>
-          <a className="text-[10px] text-[#c3c9bf]" href="#contact">
+          <Link className="text-[10px] text-[#c3c9bf]" to="/#contact">
             FAQs
-          </a>
-          <a className="text-[10px] text-[#c3c9bf]" href="#contact">
+          </Link>
+          <Link className="text-[10px] text-[#c3c9bf]" to="/#contact">
             Contact us
-          </a>
-          <a className="text-[10px] text-[#c3c9bf]" href="#contact">
+          </Link>
+          <Link className="text-[10px] text-[#c3c9bf]" to="/#contact">
             Rental guide
-          </a>
-          <a className="text-[10px] text-[#c3c9bf]" href="#contact">
+          </Link>
+          <Link className="text-[10px] text-[#c3c9bf]" to="/#contact">
             Safety & care
-          </a>
+          </Link>
         </div>
         <div className="col-span-2 sm:col-span-1">
           <h4 className="mb-3 text-[9px] font-bold tracking-[0.13em] text-[#d6f05a]">
@@ -92,6 +104,7 @@ export default function SiteFooter() {
             <input
               aria-label="Email address"
               type="email"
+              name="email"
               placeholder="Your email address"
               required
               className="min-w-0 flex-1 bg-transparent text-[10px] text-white outline-none placeholder:text-[#929b8e]"
@@ -111,8 +124,8 @@ export default function SiteFooter() {
       <div className="mx-auto flex max-w-7xl flex-col gap-3 pt-4 text-[9px] text-[#8f988c] sm:flex-row sm:items-center sm:justify-between">
         <span>© 2026 GearUp Rentals. Made for getting out there.</span>
         <div className="flex items-center gap-4">
-          <a href="#contact">Privacy</a>
-          <a href="#contact">Terms</a>
+          <Link to="/#contact">Privacy</Link>
+          <Link to="/#contact">Terms</Link>
           <span className="ml-auto inline-flex items-center gap-1 sm:ml-0">
             Made for wherever <Mountain size={13} className="text-[#d6f05a]" />
           </span>

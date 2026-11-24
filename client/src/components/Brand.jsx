@@ -1,9 +1,10 @@
+import { Link } from "react-router";
 import { Mountain } from "lucide-react";
 
 export default function Brand({ light = false }) {
   return (
-    <a
-      href="#home"
+    <Link
+      to="/"
       aria-label="GearUp home"
       className={`inline-flex items-center gap-2 font-[Manrope,sans-serif] text-2xl font-extrabold tracking-[-0.08em] ${light ? "text-white" : "text-[#17211a]"}`}
     >
@@ -14,6 +15,6 @@ export default function Brand({ light = false }) {
         gear<span className="font-medium">up</span>
         <i className="ml-0.5 not-italic text-[#a6bb3f]">.</i>
       </span>
-    </a>
+    </Link>
   );
 }

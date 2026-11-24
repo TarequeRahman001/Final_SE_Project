@@ -1,3 +1,4 @@
+import { Link } from "react-router";
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
 export default function AboutSection() {
   return (
@@ -30,9 +31,9 @@ export default function AboutSection() {
           We believe your weekends should be measured in trail miles, campfire
           stories, and first tracks. Not how much stuff you own.
         </p>
-        <a className="btn btn-neutral mt-6" href="#how-it-works">
+        <Link className="btn btn-neutral mt-6" to="/#how-it-works">
           Our kind of outdoors <ArrowUpRight size={16} />
-        </a>
+        </Link>
         <span className="absolute bottom-0 right-1 rotate-[-8deg] text-[11px] italic leading-tight text-[#87923b]">
           Good things
           <br />
