@@ -22,8 +22,9 @@ export default function Header() {
   const handleLogout = async () => {
     closeMenu();
     try {
+      // Leave the protected page first, so the next login does not return to it.
+      await navigate("/");
       await logout();
-      navigate("/");
     } catch (error) {
       showToast(error.message, "error");
     }

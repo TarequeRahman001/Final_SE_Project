@@ -17,8 +17,8 @@ const links = [
 export default function DashboardLayout() {
   const { user } = useAuth();
   return (
-    <div className="mx-auto grid max-w-7xl gap-6 px-5 py-8 md:grid-cols-[13rem_minmax(0,1fr)] md:gap-10 md:px-8 md:py-12">
-      <aside>
+    <div className="mx-auto grid max-w-7xl grid-cols-[minmax(0,1fr)] gap-6 px-5 py-8 md:grid-cols-[13rem_minmax(0,1fr)] md:gap-10 md:px-8 md:py-12">
+      <aside className="min-w-0">
         <p className="truncate text-sm font-bold">{user.name}</p>
         <p className="mb-4 text-xs capitalize text-[#686e65]">{user.role}</p>
         <nav aria-label="Dashboard" className="flex gap-1 overflow-x-auto md:flex-col">
